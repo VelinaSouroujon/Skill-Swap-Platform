@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h3 class="mb-4">Rate Your Experience</h3>
+        <form th:action="@{/reviews/create}" method="post">
+            <input type="hidden" name="sessionId" th:value="${sessionId}">
+
+            <div class="mb-3">
+                <label class="form-label">Rating (1-5 Stars)</label>
+                <div class="rating">
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="rating" id="star5" value="5" required>
+                        <label class="btn btn-outline-warning" for="star5">5 ★</label>
+
+                        <input type="radio" class="btn-check" name="rating" id="star4" value="4">
+                        <label class="btn btn-outline-warning" for="star4">4 ★</label>
+
+                        <input type="radio" class="btn-check" name="rating" id="star3" value="3">
+                        <label class="btn btn-outline-warning" for="star3">3 ★</label>
+
+                        <input type="radio" class="btn-check" name="rating" id="star2" value="2">
+                        <label class="btn btn-outline-warning" for="star2">2 ★</label>
+
+                        <input type="radio" class="btn-check" name="rating" id="star1" value="1">
+                        <label class="btn btn-outline-warning" for="star1">1 ★</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Comment</label>
+                <textarea name="comment" class="form-control" rows="4" placeholder="How was the teacher?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+</html>

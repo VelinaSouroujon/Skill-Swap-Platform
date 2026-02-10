@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}">
+<div class="container">
+    <h2 class="mb-4">Admin: User Management</h2>
+
+    <div class="d-flex mb-3">
+        <a href="/admin/users" class="btn btn-primary me-2">Users</a>
+        <a href="/admin/skills" class="btn btn-outline-secondary me-2">Skills</a>
+        <a href="/admin/reports" class="btn btn-outline-secondary">Reports</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Credits</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.fullName}">Name</td>
+            <td th:text="${user.email}">email@example.com</td>
+            <td>
+                    <span th:text="${user.role}"
+                          th:class="${user.role.name() == 'ADMINISTRATOR' ? 'badge bg-danger' : 'badge bg-info'}">
+                    </span>
+            </td>
+            <td th:text="${user.credits}">10</td>
+            <td>
+                <form th:action="@{/admin/users/{id}/role(id=${user.id})}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-outline-dark">Toggle Role</button>
+                </form>
+
+                <button type="button" class="btn btn-sm btn-outline-success"
+                        data-bs-toggle="modal"
+                        th:data-bs-target="'#creditModal' + ${user.id}">
+                    Credits +/-
+                </button>
+
+                <div class="modal fade" th:id="'creditModal' + ${user.id}" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form th:action="@{/admin/users/{id}/credits(id=${user.id})}" method="post">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Adjust Credits for <span th:text="${user.fullName}"></span></h5>
+                                </div>
+                                <div class="modal-body">
+                                    <label>Amount (Use negative to deduct)</label>
+                                    <input type="number" name="amount" class="form-control" placeholder="e.g. 5 or -5" required>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</html>

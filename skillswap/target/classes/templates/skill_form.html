@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}" lang="en">
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>List a New Skill</h2>
+        <form th:action="@{/skills/new}" th:object="${skill}" method="post">
+            <div class="mb-3">
+                <label>Title</label>
+                <input type="text" th:field="*{title}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Category</label>
+                <input type="text" th:field="*{category}" class="form-control" placeholder="e.g. Programming, Music" required>
+            </div>
+            <div class="mb-3">
+                <label>Description</label>
+                <textarea th:field="*{description}" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label>Duration (Minutes)</label>
+                    <select th:field="*{durationMinutes}" class="form-control">
+                        <option value="30">30 Minutes</option>
+                        <option value="60">1 Hour</option>
+                        <option value="120">2 Hours</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>Credits Required</label>
+                    <input type="number" th:field="*{creditsRequired}" class="form-control" value="1" min="1">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Publish Skill</button>
+        </form>
+    </div>
+</div>
+</html>

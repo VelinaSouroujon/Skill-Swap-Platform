@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}">
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Listed Skills</h2>
+        <a href="/skills/new" class="btn btn-success">+ List New Skill</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Cost (Credits)</th>
+                    <th>Duration</th>
+                    <th>Date Created</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="skill : ${skills}">
+                    <td>
+                        <strong th:text="${skill.title}">Title</strong>
+                        <p class="text-muted small mb-0" th:text="${#strings.abbreviate(skill.description, 50)}">Desc</p>
+                    </td>
+                    <td><span class="badge bg-secondary" th:text="${skill.category}">Cat</span></td>
+                    <td th:text="${skill.creditsRequired}">1</td>
+                    <td th:text="${skill.durationMinutes + ' min'}">60 min</td>
+                    <td th:text="${#temporals.format(skill.createdAt, 'yyyy-MM-dd')}">Date</td>
+                    <td>
+                        <form th:action="@{/admin/skills/{id}/delete(id=${skill.id})}" method="post"
+                              onsubmit="return confirm('Delete this skill? This cannot be undone.');">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${skills.empty}" class="text-center py-5">
+                <p class="lead text-muted">You haven't listed any skills yet.</p>
+                <a href="/skills/new" class="btn btn-primary">Share a Skill</a>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

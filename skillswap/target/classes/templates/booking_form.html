@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}" lang="en">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h3 class="mb-3">Book Session</h3>
+        <form th:action="@{/sessions/book}" method="post">
+            <input type="hidden" name="skillId" th:value="${skillId}">
+
+            <div class="mb-3">
+                <label>Proposed Date & Time</label>
+                <input type="datetime-local" name="scheduledTime" class="form-control"
+                       th:min="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd''T''HH:mm')}" required>
+                <div th:if="${param.error}" class="text-danger mt-1" th:text="${param.error}">Error</div>
+            </div>
+
+            <div class="mb-3">
+                <label>Message to Teacher</label>
+                <textarea name="message" class="form-control" placeholder="Describe your learning goals..." rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Request Booking</button>
+            <a href="/" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+</html>

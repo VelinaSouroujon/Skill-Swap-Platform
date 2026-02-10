@@ -1,0 +1,11 @@
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\application\service\SkillService.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\application\service\UserService.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\domain\model\Skill.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\domain\model\User.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\domain\model\UserRole.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\domain\repository\SkillRepository.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\domain\repository\UserRepository.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\infrastructure\security\SecurityConfig.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\interfaces\web\AuthController.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\interfaces\web\SkillController.java
+C:\Users\User\Desktop\Spring\skillswap\src\main\java\com\skillswap\SkillswapApplication.java

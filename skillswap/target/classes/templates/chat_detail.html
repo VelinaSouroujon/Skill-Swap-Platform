@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}">
+<div class="container">
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                Chat with <span th:text="${otherUser.fullName}">User</span>
+            </h5>
+            <a href="/messages" class="btn btn-sm btn-outline-secondary">Back to Inbox</a>
+        </div>
+
+        <div class="card-body overflow-auto" style="height: 400px; display: flex; flex-direction: column;">
+            <div th:each="msg : ${messages}"
+                 th:class="${msg.sender.id == currentUser.id ? 'align-self-end text-end mb-2' : 'align-self-start text-start mb-2'}"
+                 style="max-width: 75%;">
+
+                <div th:class="${msg.sender.id == currentUser.id ? 'card bg-primary text-white' : 'card bg-light'}">
+                    <div class="card-body p-2">
+                        <p class="mb-0" th:text="${msg.content}">Message Content</p>
+                    </div>
+                </div>
+                <small class="text-muted" style="font-size: 0.75rem;"
+                       th:text="${#temporals.format(msg.createdAt, 'HH:mm')}">Time</small>
+            </div>
+
+            <div th:if="${messages.empty}" class="text-center text-muted mt-5">
+                Start the conversation with <span th:text="${otherUser.fullName}">User</span>!
+            </div>
+        </div>
+
+        <div class="card-footer bg-light">
+            <form th:action="@{/messages/send}" method="post" class="d-flex gap-2">
+                <input type="hidden" name="conversationId" th:value="${conversation.id}">
+                <input type="text" name="content" class="form-control" placeholder="Type a message..." required autocomplete="off">
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var chatBox = document.querySelector('.card-body.overflow-auto');
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+</script>
+</html>

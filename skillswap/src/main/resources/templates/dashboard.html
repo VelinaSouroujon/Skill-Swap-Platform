@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::div})}" lang="en">
+<div>
+
+    <!-- Error Message -->
+    <div th:if="${param.error}" class="alert alert-danger" th:text="${param.error}">
+        Error Message
+    </div>
+
+    <!-- Welcome & Credits -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h2 th:text="${'Welcome, ' + user.fullName}">Welcome</h2>
+                    <p class="lead mb-0">
+                        Credit Balance:
+                        <strong th:text="${user.credits}">0</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teaching Schedule -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Teaching Schedule</h4>
+        </div>
+        <div class="card-body">
+
+            <table class="table" th:if="${!teachingSessions.empty}">
+                <thead>
+                <tr>
+                    <th>Skill</th>
+                    <th>Student</th>
+                    <th>Date</th>
+                    <th>Credits</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <tr th:each="skillSession : ${teachingSessions}">
+                    <td th:text="${skillSession.skill.title}">Skill</td>
+                    <td th:text="${skillSession.learner.fullName}">Student</td>
+                    <td th:text="${#temporals.format(skillSession.scheduledTime, 'dd-MM HH:mm')}">Date</td>
+                    <td th:text="${'+' + skillSession.creditCost}">Credits</td>
+
+                    <td>
+                        <span th:class="'badge ' +
+                            (${skillSession.status.name() == 'COMPLETED'} ? 'bg-success' :
+                            (${skillSession.status.name() == 'PENDING'} ? 'bg-warning' :
+                            (${skillSession.status.name() == 'CONFIRMED'} ? 'bg-primary' : 'bg-secondary')))"
+                              th:text="${skillSession.status}">
+                            Status
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <!-- Pending: Accept / Decline -->
+                        <div th:if="${skillSession.status.name() == 'PENDING'}">
+                            <form th:action="@{/sessions/{id}/accept(id=${skillSession.id})}"
+                                  method="post"
+                                  class="d-inline">
+                                <button class="btn btn-sm btn-success">Accept</button>
+                            </form>
+
+                            <form th:action="@{/sessions/{id}/cancel(id=${skillSession.id})}"
+                                  method="post"
+                                  class="d-inline">
+                                <button class="btn btn-sm btn-danger">Decline</button>
+                            </form>
+                        </div>
+
+                        <!-- Confirmed & Past: Complete -->
+                        <div th:if="${skillSession.status.name() == 'CONFIRMED'
+                                     and skillSession.scheduledTime.isBefore(#temporals.createNow())}">
+                            <form th:action="@{/sessions/{id}/complete(id=${skillSession.id})}"
+                                  method="post">
+                                <button class="btn btn-sm btn-primary">
+                                    Mark Completed
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Confirmed & Future -->
+                        <span th:if="${skillSession.status.name() == 'CONFIRMED'
+                                      and !skillSession.scheduledTime.isBefore(#temporals.createNow())}"
+                              class="text-muted small">
+                            Upcoming
+                        </span>
+
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <p th:if="${teachingSessions.empty}" class="text-muted">
+                No teaching sessions scheduled.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Learning Sessions -->
+    <div class="card">
+        <div class="card-header">
+            <h4>Learning Sessions</h4>
+        </div>
+        <div class="card-body">
+
+            <table class="table" th:if="${!learningSessions.empty}">
+                <thead>
+                <tr>
+                    <th>Skill</th>
+                    <th>Teacher</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+
+                <tr th:each="skillSession : ${learningSessions}">
+                    <td th:text="${skillSession.skill.title}">Skill</td>
+                    <td th:text="${skillSession.teacher.fullName}">Teacher</td>
+                    <td th:text="${#temporals.format(skillSession.scheduledTime, 'dd-MM HH:mm')}">Date</td>
+
+                    <td>
+                        <span class="badge bg-secondary"
+                              th:text="${skillSession.status}">
+                            Status
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <!-- Pending: Cancel -->
+                        <form th:if="${skillSession.status.name() == 'PENDING'}"
+                              th:action="@{/sessions/{id}/cancel(id=${skillSession.id})}"
+                              method="post">
+                            <button class="btn btn-sm btn-outline-danger">
+                                Cancel
+                            </button>
+                        </form>
+
+                        <!-- Completed: Review -->
+                        <a th:if="${skillSession.status.name() == 'COMPLETED'}"
+                           th:href="@{/reviews/create/{id}(id=${skillSession.id})}"
+                           class="btn btn-sm btn-warning">
+                            Leave Review
+                        </a>
+
+                        <!-- Confirmed -->
+                        <span th:if="${skillSession.status.name() == 'CONFIRMED'}"
+                              class="text-muted small">
+                            Waiting for Teacher to complete
+                        </span>
+
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <p th:if="${learningSessions.empty}" class="text-muted">
+                You haven't booked any sessions yet.
+            </p>
+
+        </div>
+    </div>
+
+</div>
+</html>
